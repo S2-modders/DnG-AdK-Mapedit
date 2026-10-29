@@ -2368,7 +2368,7 @@
             Players_1_difficulty_text.Name = "Players_1_difficulty_text";
             Players_1_difficulty_text.Size = new System.Drawing.Size(394, 45);
             Players_1_difficulty_text.TabIndex = 18;
-            Players_1_difficulty_text.Text = "Difficulty";
+            Players_1_difficulty_text.Text = "Human";
             Players_1_difficulty_text.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // Players_3_colour_text
@@ -3276,7 +3276,7 @@
             MaximizeBox = false;
             Name = "DnG_AdK_Mapedit";
             StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            Text = "DnG-AdK-Mapedit 1.0.4";
+            Text = "DnG-AdK-Mapedit 1.0.5";
             FormClosing += DnG_AdK_Mapedit_FormClosing;
             Load += DnG_AdK_mapedit_Load;
             Tab_control.ResumeLayout(false);

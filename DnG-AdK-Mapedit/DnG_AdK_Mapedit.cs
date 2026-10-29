@@ -530,7 +530,12 @@ namespace DnG_AdK_Mapedit
             {
                 int[] activePreset = presets[Player_count - 1];
 
-                for (int i = 0; i < colour_selectors.Length; i++)
+                //Prevent the user from changing the human player difficulty
+                colour_selectors[0].Enabled = true;
+                colour_selectors[0].SelectedIndex = activePreset[0];
+                difficulty_selectors[0].Enabled = false;
+
+                for (int i = 1; i < colour_selectors.Length; i++)
                 {
                     bool isActive = i < Player_count;
                     colour_selectors[i].Enabled = isActive;
@@ -1930,7 +1935,7 @@ namespace DnG_AdK_Mapedit
 
         private void Sacrifice_preset_export_Click(object sender, EventArgs e)
         {
-            using SaveFileDialog sfd = new() { Filter = "DnG-AdK-Mapedit sacrifice preset (*.dams)|*.dams", Title = "Export Sacrifice Preset" };
+            using SaveFileDialog sfd = new() { Filter = "DnG-AdK-Mapedit sacrifice preset (*.dams)|*.dams", Title = "Export Sacrifice Preset", FileName = Map_info_name.Text };
             if (sfd.ShowDialog() == DialogResult.OK)
             {
                 var lines = new List<string>
@@ -2038,7 +2043,7 @@ namespace DnG_AdK_Mapedit
         private void Map_preset_export_Click(object sender, EventArgs e)
         {
             using SaveFileDialog sfd = new()
-            { Filter = "DnG-AdK-Mapedit map preset (*.damp)|*.damp", Title = "Export Map Preset" };
+            { Filter = "DnG-AdK-Mapedit map preset (*.damp)|*.damp", Title = "Export Map Preset", FileName = Map_info_name.Text };
             if (sfd.ShowDialog() == DialogResult.OK)
             {
                 try
@@ -2625,7 +2630,7 @@ namespace DnG_AdK_Mapedit
                 saveFileDialog.Filter = "AdK map file (*.s2m)|*.s2m|All files (*.*)|*.*";
                 saveFileDialog.Title = "Export the map to AdK";
                 saveFileDialog.InitialDirectory = Path.GetDirectoryName(DnG_map_path.Text);
-                saveFileDialog.FileName = Path.GetFileName(DnG_map_path.Text);
+                saveFileDialog.FileName = Map_info_name.Text;
 
                 while (true)
                 {
@@ -3443,8 +3448,14 @@ namespace DnG_AdK_Mapedit
 
                     if (hexPath == null || hexPath.Count == 0)
                     {
+                        int sourceHarbourDisplay = (buoy_source_number - 1) / 2 + 1;
+                        int sourceBuoyDisplay = (buoy_source_number - 1) % 2 + 1;
+                        int targetHarbourDisplay = (buoy_target_number - 1) / 2 + 1;
+                        int targetBuoyDisplay = (buoy_target_number - 1) % 2 + 1;
+
                         MessageBox.Show(
-                            $"Path connecting buoy {((buoy_source_number - 1) % 2) + 1} from harbour {(buoy_source_number - 1) / 2} and buoy {((buoy_target_number - 1) % 2) + 1} from harbour {(buoy_target_number - 1) / 2} is blocked.",
+                            $"Path connecting buoy {sourceBuoyDisplay} from harbour {sourceHarbourDisplay} " +
+                            $"and buoy {targetBuoyDisplay} from harbour {targetHarbourDisplay} is blocked.",
                             "Path can't be established",
                             MessageBoxButtons.OK,
                             MessageBoxIcon.Error
