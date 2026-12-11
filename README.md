@@ -45,7 +45,7 @@ Swapping allows to use new assets by replacing ones accessible in the 10th Anniv
 - Swaps will be executed from top to the bottom of the list.
 - If a map is meant to mostly use highland or snow textures "highland" water shader can be applied.
 
-### Harbour (currently disabled) and animal caves tabs
+### Harbour and animal caves tabs
 <img width="1266" height="647" alt="Zrzut ekranu_20260926_141932" src="https://github.com/user-attachments/assets/7711a335-da03-435e-af9d-4becf07d35f5" />
 
 - Clicking the remove button in both harbours and animal caves will remove the currently displayed item in the list.
