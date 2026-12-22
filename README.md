@@ -1,3 +1,6 @@
+# Replaced and partially incompatible (blocking heights, pavement texture) with sadk-remake map editor
+https://github.com/S2-modders/sadk-remake
+
 # The Settlers - Rise of Cultures map creation tool
 
 Special thanks to [J4n1X](https://github.com/J4n1X) for help with adding harbour support.
